@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elnoahmanalu.web.app/sitemap.xml
