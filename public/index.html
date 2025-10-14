@@ -13,15 +13,14 @@
   <meta name="author" content="Elnoah">
   <meta name="theme-color" content="#ffffff">
 
-<!-- ✅ Open Graph / Facebook -->
-<meta property="og:title" content="Elnoah - Portfolio">
-<meta property="og:description" content="Hi, I'm Elnoah. Portfolio pribadi berisi project, pengalaman, dan kontak saya.">
-<meta property="og:image" content="https://elnoahmanalu.web.app/assets/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://elnoahmanalu.web.app">
-<meta property="og:type" content="website">
-
+  <!-- ✅ Open Graph / Facebook -->
+  <meta property="og:title" content="Elnoah - Portfolio">
+  <meta property="og:description" content="Hi, I'm Elnoah. Portfolio pribadi berisi project, pengalaman, dan kontak saya.">
+  <meta property="og:image" content="https://elnoahmanalu.web.app/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://elnoahmanalu.web.app">
+  <meta property="og:type" content="website">
 
   <!-- ✅ Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -58,18 +57,22 @@
   <!-- ✅ Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- ✅ Google Fonts: Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ✅ Google Fonts: Hubot Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
   <!-- ✅ Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Hubot Sans', sans-serif; }
     .section-padding { padding: 80px 0; }
   </style>
 </head>
+
+
 
 
 
@@ -149,9 +152,6 @@
   </div>
 </section>
   
-
-
-
 <!-- Script morph text sederhana -->
 <script>
   const words = ["El", "No", "Noah", "Elno", "Nowah", "Elnoah"];
@@ -273,6 +273,122 @@
 
 
     
+<!-- Prestasi dan Sertifikasi Section -->
+<section id="achievements" class="section-padding bg-gray-50 py-20">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <!-- Heading -->
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Prestasi dan Sertifikasi</h1>
+    <p class="text-gray-600 mb-12">
+      Prestasi dan sertifikasi terbaru dari saya
+    </p>
+
+    <!-- Carousel Wrapper -->
+    <div class="relative flex items-center justify-center">
+      <!-- Tombol Kiri -->
+      <button
+        id="prevBtn"
+        class="absolute left-0 md:-left-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+      >
+        <!-- Icon Panah Kiri -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Card Container -->
+      <div class="w-full overflow-hidden">
+        <div
+          id="cardContainer"
+          class="flex transition-transform duration-500"
+          style="transform: translateX(0);"
+        >
+          <!-- Template Card (Ulangi 6x) -->
+           <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/sertifikat_mejaluar.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Juara 1 Kompetisi Web Design Bytefest 2025 PTIK UNS</h3>
+                <p class="text-gray-600 text-sm">Kompetisi diadakan oleh PTIK UNS</p>
+              </div>
+            </div>
+          </div>
+
+           <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/sertifikat-mejaluar-technopark.jpg" alt="Sertifikat 1" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Juara Favorit Kompetisi UI/UX Design Solo Techno Digital Day</h3>
+                <p class="text-gray-600 text-sm">Kompetisi diadakan oleh Solo Technopark</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/dicoding-belajardasarai.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar AI<br>IDCAMP 2025</h3>
+                <p class="text-gray-600 text-sm">Kelas Akademi oleh Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/dicoding-belajardasardatascience.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar<br>Data Science</h3>
+                <p class="text-gray-600 text-sm">Kelas Akademi oleh Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+          
+
+        
+        </div>
+      </div>
+
+      <!-- Tombol Kanan -->
+      <button
+        id="nextBtn"
+        class="absolute right-0 md:-right-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+      >
+        <!-- Icon Panah Kanan -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const cardContainer = document.getElementById("cardContainer");
+    const cards = cardContainer.children.length;
+    const cardsPerView = 3;
+    let index = 0;
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (index < cards - cardsPerView) index++;
+      else index = 0;
+      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (index > 0) index--;
+      else index = cards - cardsPerView;
+      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+    });
+  </script>
+</section>
 
 
 
@@ -283,12 +399,15 @@
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
     <!-- Header -->
     <div class="text-center mb-16">
-      <h2 class="text-4xl font-bold text-gray-800 mb-4 tracking-tight">Portfolio</h2>
-      <p class="text-gray-600 text-lg max-w-2xl mx-auto">
-        Berikut beberapa project yang telah saya kerjakan — mulai dari desain web, UI/UX, hingga promosi digital.
-      </p>
-      <div class="mt-4 w-20 h-1 bg-emerald-500 mx-auto rounded-full"></div>
-    </div>
+  <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 tracking-tight">
+    Portfolio
+  </h1>
+  <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+    Berikut beberapa project yang telah saya kerjakan — mulai dari desain web, UI/UX, hingga promosi digital.
+  </p>
+  <div class="mt-4 w-20 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+</div>
+
 
     <!-- Grid -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -462,7 +581,7 @@
               <img src="assets/organization-socmed.png" alt="Vice Leader" class="w-full h-40 object-cover">
               <div class="p-4">
                 <h4 class="text-lg font-semibold">Social Media Content Creator</h4>
-                <p class="text-sm text-gray-500 mb-1">2024 - 2025</p>
+                <p class="text-sm text-gray-500 mb-1">Sep 21 - Present</p>
                 <p class="text-gray-600 text-sm">
                   Merancang dan mengordinasi pembuatan konten bersama tim. 
                 </p>
@@ -474,7 +593,7 @@
               <img src="assets/organization-paskibra.png" alt="Public Relations" class="w-full h-40 object-cover">
               <div class="p-4">
                 <h4 class="text-lg font-semibold">Public Relations</h4>
-                <p class="text-sm text-gray-500 mb-1">2024 & 2025</p>
+                <p class="text-sm text-gray-500 mb-1">2024 - 2025</p>
                 <p class="text-gray-600 text-sm">
                   Mengelola media sosial dan komunikasi publik untuk Paski Viska & Forum Rohkris Se-Kota Surakarta.
                 </p>
@@ -507,8 +626,8 @@
 
    
 
-  <!-- Contact Section -->
-<section id="contact" class="section-padding bg-gray-50 relative overflow-hidden">
+<!-- Contact Section -->
+<section id="contact" class="section-padding bg-gray-50 relative overflow-hidden py-20">
   <div class="max-w-6xl mx-auto px-4">
     
     <!-- Title -->
@@ -523,7 +642,7 @@
     <div class="grid md:grid-cols-2 gap-12 items-center relative">
 
       <!-- Left Image -->
-      <div class="relative overflow-hidden">
+      <div class="relative overflow-hidden rounded-2xl shadow-md">
         <img 
           src="assets/elnoah-contact.png" 
           alt="Contact Illustration"
@@ -537,7 +656,7 @@
       <div class="bg-white p-8 rounded-2xl shadow-md relative z-10">
         <h3 class="text-2xl font-semibold mb-6 text-gray-900">Get in Touch</h3>
 
-        <!-- Simplified Formspree Form -->
+        <!-- Formspree Form -->
         <form
           action="https://formspree.io/f/mwprrvgw"
           method="POST"
@@ -576,11 +695,48 @@
             Send Message
           </button>
         </form>
+
+        <!-- Social Media Icons -->
+        <div class="flex items-center justify-center space-x-6 mt-8">
+          <!-- Gmail -->
+          <a href="mailto:yourname@gmail.com" 
+             class="text-gray-600 hover:text-red-500 transition text-2xl"
+             aria-label="Gmail">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/yourusername" 
+             target="_blank"
+             class="text-gray-600 hover:text-pink-500 transition text-2xl"
+             aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/yourusername" 
+             target="_blank"
+             class="text-gray-600 hover:text-blue-600 transition text-2xl"
+             aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/yourusername" 
+             target="_blank"
+             class="text-gray-600 hover:text-blue-500 transition text-2xl"
+             aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
+
+<!-- Font Awesome (for icons) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
 
 
@@ -610,7 +766,7 @@
                     <h4 class="font-semibold mb-4">Contact Info</h4>
                     <div class="space-y-2 text-gray-300">
                         <p>elnoahamm@gmail.com</p>
-                        <p>+62 882 1611 8101</p>
+                        <p>@ellnagml</p>
                         <p>Surakarta, Indonesia</p>
                     </div>
                 </div>
