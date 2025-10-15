@@ -339,7 +339,7 @@
       <!-- Tombol Kiri -->
       <button
         id="prevBtn"
-        class="absolute left-0 md:-left-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+        class="absolute left-2 sm:-left-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
       >
         <!-- Icon Panah Kiri -->
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -351,11 +351,11 @@
       <div class="w-full overflow-hidden">
         <div
           id="cardContainer"
-          class="flex transition-transform duration-500"
+          class="flex transition-transform duration-500 ease-in-out"
           style="transform: translateX(0);"
         >
-          <!-- Template Card (Ulangi 6x) -->
-           <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+          <!-- CARD ITEM -->
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
             <div class="bg-white shadow-md rounded-2xl overflow-hidden">
               <div class="h-56 bg-gray-100 flex items-center justify-center">
                 <img src="assets/sertifikat_mejaluar.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
@@ -367,10 +367,10 @@
             </div>
           </div>
 
-           <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
             <div class="bg-white shadow-md rounded-2xl overflow-hidden">
               <div class="h-56 bg-gray-100 flex items-center justify-center">
-                <img src="assets/sertifikat-mejaluar-technopark.jpg" alt="Sertifikat 1" class="object-contain w-full h-full" />
+                <img src="assets/sertifikat-mejaluar-technopark.jpg" alt="Sertifikat 2" class="object-contain w-full h-full" />
               </div>
               <div class="p-4">
                 <h3 class="text-lg font-semibold mb-1">Juara Favorit Kompetisi UI/UX Design Solo Techno Digital Day</h3>
@@ -379,10 +379,10 @@
             </div>
           </div>
 
-          <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
             <div class="bg-white shadow-md rounded-2xl overflow-hidden">
               <div class="h-56 bg-gray-100 flex items-center justify-center">
-                <img src="assets/dicoding-belajardasarai.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+                <img src="assets/dicoding-belajardasarai.png" alt="Sertifikat 3" class="object-contain w-full h-full" />
               </div>
               <div class="p-4">
                 <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar AI<br>IDCAMP 2025</h3>
@@ -391,10 +391,10 @@
             </div>
           </div>
 
-          <div class="min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
             <div class="bg-white shadow-md rounded-2xl overflow-hidden">
               <div class="h-56 bg-gray-100 flex items-center justify-center">
-                <img src="assets/dicoding-belajardasardatascience.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+                <img src="assets/dicoding-belajardasardatascience.png" alt="Sertifikat 4" class="object-contain w-full h-full" />
               </div>
               <div class="p-4">
                 <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar<br>Data Science</h3>
@@ -403,16 +403,13 @@
             </div>
           </div>
 
-          
-
-        
         </div>
       </div>
 
       <!-- Tombol Kanan -->
       <button
         id="nextBtn"
-        class="absolute right-0 md:-right-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+        class="absolute right-2 sm:-right-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
       >
         <!-- Icon Panah Kanan -->
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -425,22 +422,60 @@
   <script>
     const cardContainer = document.getElementById("cardContainer");
     const cards = cardContainer.children.length;
-    const cardsPerView = 3;
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    let cardsPerView = window.innerWidth < 640 ? 1 : 3;
     let index = 0;
 
-    document.getElementById("nextBtn").addEventListener("click", () => {
+    function updateTransform() {
+      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+    }
+
+    // Tombol navigasi
+    nextBtn.addEventListener("click", () => {
       if (index < cards - cardsPerView) index++;
       else index = 0;
-      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+      updateTransform();
     });
 
-    document.getElementById("prevBtn").addEventListener("click", () => {
+    prevBtn.addEventListener("click", () => {
       if (index > 0) index--;
       else index = cards - cardsPerView;
-      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+      updateTransform();
+    });
+
+    // Responsif saat resize
+    window.addEventListener("resize", () => {
+      cardsPerView = window.innerWidth < 640 ? 1 : 3;
+      index = 0;
+      updateTransform();
+    });
+
+    // Geser (swipe) untuk mobile
+    let startX = 0;
+    let endX = 0;
+
+    cardContainer.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    });
+
+    cardContainer.addEventListener("touchend", e => {
+      endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) {
+        // Geser kiri
+        if (index < cards - cardsPerView) index++;
+        else index = 0;
+      } else if (endX - startX > 50) {
+        // Geser kanan
+        if (index > 0) index--;
+        else index = cards - cardsPerView;
+      }
+      updateTransform();
     });
   </script>
 </section>
+
+
 
 
 
@@ -820,7 +855,12 @@
                 </div>
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-300">
-                <p>&copy; 2025 Nimrot. All rights reserved.</p>
+                <p>&copy; <span id="year"></span> Elnoah. All rights reserved.</p>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
             </div>
         </div>
     </footer>
