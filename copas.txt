@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ SEO Meta Tags -->
+  <title>Elnoah - Website Profile</title>
+  <meta name="google-site-verification" content="uReXmowgoNuoRdDgPj-ES_P9Zapgeq_SpiwZA4NYQ84" />
+  <meta name="title" content="Elnoah - Portfolio">
+  <meta name="description" content="Hi, I'm Elnoah. Portfolio pribadi berisi project, pengalaman, dan kontak saya.">
+  <meta name="keywords" content="Elnoah, Portfolio, Web Developer, Designer, Programmer">
+  <meta name="author" content="Elnoah">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- ✅ Open Graph / Facebook -->
+  <meta property="og:title" content="Elnoah - Portfolio">
+  <meta property="og:description" content="Hi, I'm Elnoah. Portfolio pribadi berisi project, pengalaman, dan kontak saya.">
+  <meta property="og:image" content="https://elnoahmanalu.web.app/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://elnoahmanalu.web.app">
+  <meta property="og:type" content="website">
+
+  <!-- ✅ Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elnoah - Portfolio">
+  <meta name="twitter:description" content="Hi, I'm Elnoah. Portfolio pribadi berisi project, pengalaman, dan kontak saya.">
+  <meta name="twitter:image" content="https://elnoahmanalu.web.app/assets/Logo-Elnoah.png">
+
+  <!-- ✅ Favicon -->
+  <link rel="icon" href="assets/Logo-Elnoah.png" type="image/png">
+
+  <script>
+    function updateFavicon() {
+      const link = document.querySelector("link[rel~='icon']");
+      if (!link) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        link.href = 'assets/Logo-Elnoah-white.png'; // dark mode
+      } else {
+        link.href = 'assets/Logo-Elnoah.png'; // light mode
+      }
+    }
+
+    updateFavicon();
+
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)')
+        .addEventListener('change', updateFavicon);
+    } catch (e) {
+      window.matchMedia('(prefers-color-scheme: dark)')
+        .addListener(updateFavicon);
+    }
+  </script>
+
+  <!-- ✅ Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ✅ Google Fonts: Hubot Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+  <!-- ✅ Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hubot Sans', sans-serif; }
+    .section-padding { padding: 80px 0; }
+  </style>
+</head>
+
+
+
+
+
+<body class="overflow-x-hidden bg-white text-gray-900">
+
+<!-- ✅ Preloader -->
+<div id="preloader" class="fixed inset-0 bg-white z-[9999] flex flex-col items-center justify-center transition-opacity duration-700">
+  <!-- Logo -->
+  <img src="assets/Logo-Elnoah.png" alt="Logo" class="w-20 h-20 mb-6 animate-pulse">
+
+  <!-- Spinner -->
+  <div class="w-10 h-10 border-4 border-gray-400 border-t-black rounded-full animate-spin"></div>
+</div>
+
+<!-- ✅ Script untuk menghilangkan preloader -->
+<script>
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    preloader.classList.add("opacity-0");
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 100); // waktu fade out
+  });
+</script>
+
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <img src="assets/Logo-Elnoah.png" alt="Elnoah Logo" class="h-16 w-auto">
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-black">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-black">About</a>
+                    <a href="#portfolio" class="text-gray-700 hover:text-black">Portfolio</a>
+                    <a href="#education" class="text-gray-700 hover:text-black">Education</a>
+                    <a href="#contact" class="text-gray-700 hover:text-black">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-black">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-black">About</a>
+                <a href="#portfolio" class="block py-2 text-gray-700 hover:text-black">Portfolio</a>
+                <a href="#education" class="block py-2 text-gray-700 hover:text-black">Education</a>
+                <a href="#organization" class="block py-2 text-gray-700 hover:text-black">Organization</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-black">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero Section -->
+<section id="home" class="section-padding mt-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Teks -->
+      <div class="text-center md:text-left flex flex-col items-center md:items-start order-2 md:order-1">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          Hi, I'm <span id="morph-text" class="text-black"></span>
+        </h1>
+
+        <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-md">
+          Saya adalah seorang profesional yang berfokus pada pengembangan solusi inovatif dan berkualitas. 
+          Dengan pengalaman di berbagai bidang, saya siap berkontribusi dalam proyek-proyek yang menantang.
+        </p>
+
+        <div class="flex flex-row flex-wrap gap-4 justify-center md:justify-start">
+          <a href="#portfolio" class="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition">
+            View Portfolio
+          </a>
+          <a href="#contact" class="border border-black px-6 py-3 rounded hover:bg-black hover:text-white transition">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Gambar -->
+      <div class="flex justify-center order-1 md:order-2">
+        <div class="relative w-full max-w-sm sm:max-w-md md:max-w-xl h-[420px] sm:h-[480px] md:h-[500px]">
+          <img 
+            src="assets/hero-elnoah.jpg" 
+            alt="Profile Photo" 
+            class="w-full h-full object-cover rounded-lg"
+          >
+          <!-- Gradient putih di bawah -->
+          <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent rounded-b-lg"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+</section>
+
+<!-- Morph Text Script -->
+<script>
+  const words = ["El", "No", "Noah", "Elno", "Nowah", "Elnoah"];
+  let i = 0;
+  const morphText = document.getElementById("morph-text");
+
+  function changeWord() {
+    morphText.classList.remove("opacity-100");
+    morphText.classList.add("opacity-0");
+
+    setTimeout(() => {
+      morphText.textContent = words[i];
+      morphText.classList.remove("opacity-0");
+      morphText.classList.add("opacity-100");
+      i = (i + 1) % words.length;
+    }, 400);
+  }
+
+  morphText.textContent = words[0];
+  morphText.classList.add("opacity-100");
+  setInterval(changeWord, 2000);
+</script>
+
+<!-- Animasi marquee -->
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+  }
+    #morph-text {
+    transition: opacity 0.4s ease-in-out;
+    opacity: 0;
+  }
+  #morph-text.opacity-100 {
+    opacity: 1;
+  }
+</style>
+
+
+
+<!-- ✨ Marquee Text di bawah section -->
+  <div class="overflow-hidden    mt-16">
+    <div class="whitespace-nowrap animate-marquee py-6 text-2xl md:text-4xl font-bold text-gray-800 uppercase tracking-widest">
+      Elnoah - Design Graphic - Junior Programmer — Elnoah - Design Graphic - Junior Programmer — Elnoah - Design Graphic - Junior Programmer —
+    </div>
+  </div>
+<section id="about" class="section-padding">
+
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-12 items-stretch"> <!-- ubah items-center → items-stretch -->
+
+<!-- Gambar kiri -->
+<div class="flex justify-center md:justify-start">
+  <div class="relative w-full max-w-lg aspect-square overflow-hidden rounded-2xl shadow-2xl">
+    <img 
+      src="assets/elnoah-2x3.JPG" 
+      alt="Profile Photo" 
+      class="absolute inset-0 w-full h-full object-cover object-top scale-110"
+    />
+  </div>
+</div>
+
+
+
+
+
+
+
+      <!-- Konten kanan -->
+      <div class="flex flex-col justify-center">
+        <h2 class="text-3xl font-bold mb-6">About Me</h2>
+        <p class="text-gray-600 mb-6 leading-relaxed">
+          Saya memiliki passion dalam mengembangkan solusi teknologi yang dapat memberikan dampak positif. 
+          Dengan latar belakang yang kuat dan pengalaman praktis, saya selalu berusaha untuk terus belajar 
+          dan berkembang dalam setiap proyek yang saya kerjakan.
+        </p>
+        <p class="text-gray-600 mb-8 leading-relaxed">
+          Komitmen saya adalah memberikan hasil terbaik dengan memperhatikan detail dan kualitas. 
+          Saya percaya bahwa kolaborasi yang baik dan komunikasi yang efektif adalah kunci kesuksesan 
+          dalam setiap project.
+        </p>
+
+        <!-- Skills -->
+        <h4 class="font-semibold mb-4 text-lg">Skills</h4>
+        <div class="grid md:grid-cols-2 gap-4 mb-8">
+          <!-- Kiri -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8M8 8v8m4-12v16" />
+              </svg>
+              <span>Front-End Development</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2" />
+              </svg>
+              <span>Fullstack Development</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+              </svg>
+              <span>UI/UX Design</span>
+            </div>
+          </div>
+
+          <!-- Kanan -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18" />
+              </svg>
+              <span>Social Media Management</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Graphic Design</span>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow hover:shadow-md transition">
+              <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 10v4a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              </svg>
+              <span>Video Editing</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+  </div>
+  <!-- ✨ Marquee Text di bawah section -->
+  <div class="overflow-hidden    mt-16">
+    <div class="whitespace-nowrap animate-marquee py-6 text-2xl md:text-4xl font-bold text-gray-800 uppercase tracking-widest">
+      Elnoah - Design Graphic - Junior Programmer — Elnoah - Design Graphic - Junior Programmer — Elnoah - Design Graphic - Junior Programmer —
+    </div>
+  </div>
+</section>
+
+
+    
+<!-- Prestasi dan Sertifikasi Section -->
+<section id="achievements" class="section-padding bg-gray-50 py-20">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <!-- Heading -->
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Prestasi dan Sertifikasi</h1>
+    <p class="text-gray-600 mb-12">
+      Prestasi dan sertifikasi terbaru dari saya
+    </p>
+
+    <!-- Carousel Wrapper -->
+    <div class="relative flex items-center justify-center">
+      <!-- Tombol Kiri -->
+      <button
+        id="prevBtn"
+        class="absolute left-2 sm:-left-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+      >
+        <!-- Icon Panah Kiri -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Card Container -->
+      <div class="w-full overflow-hidden">
+        <div
+          id="cardContainer"
+          class="flex transition-transform duration-500 ease-in-out"
+          style="transform: translateX(0);"
+        >
+          <!-- CARD ITEM -->
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/sertifikat_mejaluar.png" alt="Sertifikat 1" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Juara 1 Kompetisi Web Design Bytefest 2025 PTIK UNS</h3>
+                <p class="text-gray-600 text-sm">Kompetisi diadakan oleh PTIK UNS</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/sertifikat-mejaluar-technopark.jpg" alt="Sertifikat 2" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Juara Favorit Kompetisi UI/UX Design Solo Techno Digital Day</h3>
+                <p class="text-gray-600 text-sm">Kompetisi diadakan oleh Solo Technopark</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/dicoding-belajardasarai.png" alt="Sertifikat 3" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar AI<br>IDCAMP 2025</h3>
+                <p class="text-gray-600 text-sm">Kelas Akademi oleh Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-full sm:min-w-[33.3333%] p-4 opacity-70 hover:opacity-100 transition">
+            <div class="bg-white shadow-md rounded-2xl overflow-hidden">
+              <div class="h-56 bg-gray-100 flex items-center justify-center">
+                <img src="assets/dicoding-belajardasardatascience.png" alt="Sertifikat 4" class="object-contain w-full h-full" />
+              </div>
+              <div class="p-4">
+                <h3 class="text-lg font-semibold mb-1">Sertifikasi Belajar Dasar<br>Data Science</h3>
+                <p class="text-gray-600 text-sm">Kelas Akademi oleh Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tombol Kanan -->
+      <button
+        id="nextBtn"
+        class="absolute right-2 sm:-right-10 bg-white shadow-md rounded-full p-3 hover:bg-gray-100 transition z-10"
+      >
+        <!-- Icon Panah Kanan -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const cardContainer = document.getElementById("cardContainer");
+    const cards = cardContainer.children.length;
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    let cardsPerView = window.innerWidth < 640 ? 1 : 3;
+    let index = 0;
+
+    function updateTransform() {
+      cardContainer.style.transform = `translateX(-${index * (100 / cardsPerView)}%)`;
+    }
+
+    // Tombol navigasi
+    nextBtn.addEventListener("click", () => {
+      if (index < cards - cardsPerView) index++;
+      else index = 0;
+      updateTransform();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (index > 0) index--;
+      else index = cards - cardsPerView;
+      updateTransform();
+    });
+
+    // Responsif saat resize
+    window.addEventListener("resize", () => {
+      cardsPerView = window.innerWidth < 640 ? 1 : 3;
+      index = 0;
+      updateTransform();
+    });
+
+    // Geser (swipe) untuk mobile
+    let startX = 0;
+    let endX = 0;
+
+    cardContainer.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    });
+
+    cardContainer.addEventListener("touchend", e => {
+      endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) {
+        // Geser kiri
+        if (index < cards - cardsPerView) index++;
+        else index = 0;
+      } else if (endX - startX > 50) {
+        // Geser kanan
+        if (index > 0) index--;
+        else index = cards - cardsPerView;
+      }
+      updateTransform();
+    });
+  </script>
+</section>
+
+
+
+
+
+
+
+  <!-- Portfolio Section -->
+<section id="portfolio" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-16">
+  <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 tracking-tight">
+    Portfolio
+  </h1>
+  <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+    Berikut beberapa project yang telah saya kerjakan — mulai dari desain web, UI/UX, hingga promosi digital.
+  </p>
+  <div class="mt-4 w-20 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+</div>
+
+
+    <!-- Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+          <img src="assets/gemaaksi.svg" alt="Gema Aksi" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Gema Aksi</h3>
+          <p class="text-gray-600 mb-4">Kompetensi Design Website Bytefest 2025 yang diadakan oleh MIKROPTIK UNS</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-1 rounded">React.js</span>
+            <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-1 rounded">Front-End</span>
+            <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-1 rounded">TypeScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+          <img src="assets/idtpoint.png" alt="IDT Point" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">IDT Point</h3>
+          <p class="text-gray-600 mb-4">Kompetensi Design UI/UX Website Desktop Solo Digital Day 2025 oleh Solo Techno Park</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">Figma</span>
+            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">UI Design</span>
+            <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded">UX Research</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+  <img 
+    src="assets/INV-WEBD-016-MOCKUP.png" 
+    alt="Gema Nusa" 
+    class="h-full w-full object-cover object-top group-hover:scale-110 transition-transform duration-500" 
+  />
+</div>
+
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Gema Nusa</h3>
+          <p class="text-gray-600 mb-4">Kompetensi Design Website INVENTION 2025 oleh Universitas Udayana</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-orange-50 text-orange-700 px-2 py-1 rounded">HTML</span>
+            <span class="text-xs bg-orange-50 text-orange-700 px-2 py-1 rounded">CSS</span>
+            <span class="text-xs bg-orange-50 text-orange-700 px-2 py-1 rounded">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+          <img src="assets/fomo-design.png" alt="Design Event" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Design Event</h3>
+          <p class="text-gray-600 mb-4">Desain digital untuk kebutuhan event dan promosi.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-50 text-purple-700 px-2 py-1 rounded">Canva</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+  <img 
+    src="assets/socialmedia-management.png" 
+    alt="Gema Nusa" 
+    class="h-full w-full object-cover object-top group-hover:scale-110 transition-transform duration-500" 
+  />
+</div>
+
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Social Media Management</h3>
+          <p class="text-gray-600 mb-4">Mengelola dan mengembangkan brand melalui konten media sosial kreatif.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-pink-50 text-pink-700 px-2 py-1 rounded">Instagram</span>
+            <span class="text-xs bg-pink-50 text-pink-700 px-2 py-1 rounded">TikTok</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="group bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+        <div class="relative h-56 overflow-hidden">
+          <img src="assets/Jeju-Ayce.png" alt="Design Promosi" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Design Promosi</h3>
+          <p class="text-gray-600 mb-4">Desain visual untuk promosi bisnis dan UMKM lokal.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-purple-50 text-purple-700 px-2 py-1 rounded">Canva</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education & Organization Section -->
+<section id="education" class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-5xl font-bold mb-4">Education & Organization</h2>
+      <p class="text-gray-600">Riwayat pendidikan dan pengalaman berorganisasi</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- EDUCATION CARD -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300">
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-center mb-8">Education History</h3>
+          <div class="grid sm:grid-cols-2 gap-6">
+
+            <!-- SMP -->
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all">
+              <img src="https://file.data.kemendikdasmen.go.id/sekolahkita/20/2032/20328082-2.jpg" alt="SMP" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">SMP Negeri 3 Surakarta</h4>
+                <p class="text-sm text-gray-500 mb-1">2020 - 2023</p>
+                <p class="text-gray-600 text-sm">
+                  Sekolah Menengah Pertama dengan fokus pada sains dan teknologi.
+                </p>
+              </div>
+            </div>
+
+            <!-- SMK -->
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkn70NCcvHqcNhkoG9B1FKjREdLl5QRnSvZQ&s" alt="SMK" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">SMK Negeri 6 Surakarta</h4>
+                <p class="text-sm text-gray-500 mb-1">2023 - 2026</p>
+                <p class="text-gray-600 text-sm">
+                  Jurusan Pengembangan Perangkat Lunak dan Gim
+                </p>
+              </div>
+            </div>
+
+            <!-- Universitas -->
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all sm:col-span-2">
+              <img src="data:image/jpeg;base64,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" alt="University" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">Universitas ?</h4>
+                <p class="text-sm text-gray-500 mb-1">2026 - ?</p>
+                <p class="text-gray-600 text-sm">
+                  Rencana melanjutkan studi di bidang Informatika atau Manajemen Bisnis.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIZATION CARD -->
+      <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300">
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-center mb-8">Organization History</h3>
+          <div class="grid sm:grid-cols-2 gap-6">
+
+            
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all">
+              <img src="assets/organization-socmed.png" alt="Vice Leader" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">Social Media Content Creator</h4>
+                <p class="text-sm text-gray-500 mb-1">Sep 21 - Present</p>
+                <p class="text-gray-600 text-sm">
+                  Merancang dan mengordinasi pembuatan konten bersama tim. 
+                </p>
+              </div>
+            </div>
+
+            <!-- Public Relations -->
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all">
+              <img src="assets/organization-paskibra.png" alt="Public Relations" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">Public Relations</h4>
+                <p class="text-sm text-gray-500 mb-1">2024 - 2025</p>
+                <p class="text-gray-600 text-sm">
+                  Mengelola media sosial dan komunikasi publik untuk Paski Viska & Forum Rohkris Se-Kota Surakarta.
+                </p>
+              </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="bg-gray-50 rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all sm:col-span-2">
+              <img src="assets/organization-rohkris.png" alt="Content Creator" class="w-full h-40 object-cover">
+              <div class="p-4">
+                <h4 class="text-lg font-semibold">Vice Leader</h4>
+                <p class="text-sm text-gray-500 mb-1">Jun 24 - Jun 25</p>
+                <p class="text-gray-600 text-sm">
+                  Memimpin 200+ anggota di Rohkris Viska, mengawasi program dan pelaksanaan tiap divisi.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+   
+
+   
+
+<!-- Contact Section -->
+<section id="contact" class="section-padding bg-gray-50 py-20">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    
+    <!-- Title -->
+    <div class="mb-12">
+      <h2 class="text-5xl font-bold text-gray-900 mb-4">Contact Me</h2>
+      <p class="text-gray-600">
+        Mari berdiskusi tentang proyek atau kolaborasi yang menarik
+      </p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="bg-white p-8 rounded-2xl shadow-md mx-auto">
+      <h3 class="text-2xl font-semibold mb-6 text-gray-900">Get in Touch</h3>
+
+      <form
+        action="https://formspree.io/f/mwprrvgw"
+        method="POST"
+        class="space-y-4 text-left"
+      >
+        <div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Your email"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+
+        <div>
+          <textarea
+            name="message"
+            placeholder="Your message"
+            rows="4"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+        >
+          Send
+        </button>
+      </form>
+
+      <!-- Social Media Icons -->
+      <div class="flex items-center justify-center space-x-6 mt-8">
+        <a href="mailto:elnoahamm@gmail.com" class="text-gray-600 hover:text-red-500 transition text-2xl" aria-label="Gmail">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://www.instagram.com/ellnagml" target="_blank" class="text-gray-600 hover:text-pink-500 transition text-2xl" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/elnoahmanalu" target="_blank" class="text-gray-600 hover:text-blue-600 transition text-2xl" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/elnoahcc" target="_blank" class="text-gray-600 hover:text-gray-900 transition text-2xl" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Font Awesome (for icons) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-black text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Elnoah</h3>
+                    <p class="text-gray-300">
+                        Professional developer passionate about creating innovative solutions 
+                        and building meaningful digital experiences.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <a href="#home" class="block hover:text-white transition">Home</a>
+                        <a href="#about" class="block hover:text-white transition">About</a>
+                        <a href="#portfolio" class="block hover:text-white transition">Portfolio</a>
+                        <a href="#contact" class="block hover:text-white transition">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>elnoahamm@gmail.com</p>
+                        <p>@ellnagml</p>
+                        <p>Surakarta, Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; <span id="year"></span> Elnoah. All rights reserved.</p>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.querySelector('#contact form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = contactForm.querySelector('input[type="text"]').value.trim();
+            const email = contactForm.querySelector('input[type="email"]').value.trim();
+            const subject = contactForm.querySelectorAll('input[type="text"]')[1].value.trim();
+            const message = contactForm.querySelector('textarea').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            // ✅ Demo: tampilkan di console (nanti bisa ganti ke API / EmailJS)
+            console.log({
+                name,
+                email,
+                subject,
+                message
+            });
+
+            alert("Thank you, your message has been sent!");
+            contactForm.reset();
+        });
+    </script>
+
+    
+</html>
